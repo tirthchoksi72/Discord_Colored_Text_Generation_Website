@@ -1,32 +1,55 @@
-# Discord Color Message Generator
+# 🎨 Discord Colored Text Generator
 
-## 🎨 About
-The **Discord Color Message Generator** is a web-based tool that allows users to format text using ANSI color codes for Discord messages. Users can select portions of text and apply custom text and background colors to create visually appealing messages.
+A web tool for making **coloured text in Discord**. You type a message, highlight part of it, pick a text colour and a background colour, and the tool wraps it in ANSI escape codes inside an `ansi` code block. Discord renders that as coloured text.
 
-## 🚀 Features
-- Select and colorize specific text portions
-- Choose from multiple text and background colors
-- Generates ANSI-formatted text for Discord
-- Copy formatted text with one click
+**Live demo:** [discord-colored-text-generation-website.vercel.app](http://discord-colored-text-generation-website.vercel.app/)
 
-## 🛠️ Technologies Used
-- **React.js** (for UI development)
-- **Mantine UI** (for styling and components)
-  
-## 🎨 How to Use
-1. Type or paste your message in the text area.
-2. Select the portion of text you want to colorize.
-3. Click a **Text Color** button to change text color.
-4. Click a **Background Color** button to change the background color.
-5. Click **Apply Color** to format the text.
-6. Copy the formatted text and paste it into Discord
+## Features
 
-## Website
-Checkout here: [Discord Color Message Generator](http://discord-colored-text-generation-website.vercel.app/)
+- Colour any part of your message by selecting it in the text area.
+- **7 text colours:** red, green, yellow, blue, purple, cyan and white.
+- **Background colours:** Dark Blue, Orange, Blue, Turquoise, Gray, Indigo, Light Gray, White, or none.
+- Output is wrapped in an `` ```ansi `` block, ready to paste into Discord.
+- One-click **copy to clipboard**.
 
-## 📜 License
-This project is open-source under the [MIT License](LICENSE).
+## How it works
 
-## 📬 Contact
-For questions or suggestions, feel free to reach out!
+Discord renders ANSI colour codes inside code blocks marked with the `ansi` language:
 
+````
+```ansi
+Hello [31mworld[0m!
+```
+````
+
+The app inserts the chosen text code (for example `\u001b[31m`) and background code before your selected text, then adds a reset code (`\u001b[0m`) after it.
+
+## How to use
+
+1. Type or paste your message.
+2. Select the part you want to colour.
+3. Choose a **text colour** and, if you want one, a **background colour**.
+4. Click **Apply Color**.
+5. Click **Copy** and paste the result into Discord.
+
+## Tech stack
+
+- Next.js 15 (pages router)
+- React 19
+- TypeScript
+- Mantine UI 7
+
+## Run locally
+
+```bash
+git clone https://github.com/tirthchoksi72/Discord_Colored_Text_Generation_Website.git
+cd Discord_Colored_Text_Generation_Website
+yarn install    # or: npm install
+yarn dev        # or: npm run dev
+```
+
+Open http://localhost:3000.
+
+## License
+
+MIT
